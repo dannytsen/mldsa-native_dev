@@ -82,6 +82,14 @@
 #define MLD_SYS_PPC64LE
 #endif
 
+/* Check if the PPC64LE compilation target supports the vector instructions
+ * used by the POWER8 backend: AltiVec/VMX, VSX, and POWER8 vector extensions
+ * (Power ISA 2.07). AltiVec predates POWER8; VSX was introduced in POWER7. */
+#if defined(MLD_SYS_PPC64LE) && defined(__ALTIVEC__) && defined(__VSX__) && \
+    defined(__POWER8_VECTOR__)
+#define MLD_SYS_PPC64LE_POWER8_VECTOR
+#endif
+
 #if defined(__riscv) && defined(__riscv_xlen) && __riscv_xlen == 64
 #define MLD_SYS_RISCV64
 #endif
@@ -294,7 +302,9 @@ typedef enum
   MLD_SYS_CAP_AARCH64_NEON,
   MLD_SYS_CAP_AARCH64_SHA3,
   /* Armv8.1-M */
-  MLD_SYS_CAP_ARMV81M_MVE
+  MLD_SYS_CAP_ARMV81M_MVE,
+  /* AltiVec/VMX, VSX, and POWER8 vector extensions (Power ISA 2.07). */
+  MLD_SYS_CAP_PPC64LE_POWER8_VECTOR
 } mld_sys_cap;
 #endif /* !__ASSEMBLER__ */
 

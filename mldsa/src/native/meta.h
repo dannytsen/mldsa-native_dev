@@ -25,4 +25,8 @@
 #include "rv32im/fastmul.h"
 #endif
 
+#if defined(MLD_SYS_PPC64LE_POWER8_VECTOR)
+#include "ppc64le/meta.h"
+#endif
+
 #endif /* !MLD_NATIVE_META_H */

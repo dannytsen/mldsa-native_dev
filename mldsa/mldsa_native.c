@@ -88,6 +88,9 @@
 #if defined(MLD_SYS_RISCV32)
 #include "src/native/rv32im/src/rv32im_zetas.c"
 #endif
+#if defined(MLD_SYS_PPC64LE)
+#include "src/native/ppc64le/src/consts.c"
+#endif
 #endif /* MLD_CONFIG_USE_NATIVE_BACKEND_ARITH */
 
 #if defined(MLD_CONFIG_USE_NATIVE_BACKEND_FIPS202)
@@ -821,6 +824,29 @@
 #undef mld_poly_pointwise_montgomery_rv32im_asm
 #undef mld_rv32im_ntt_zetas
 #endif /* MLD_SYS_RISCV32 */
+#if defined(MLD_SYS_PPC64LE)
+/*
+ * Undefine macros from native code (Arith, PPC64LE)
+ */
+/* mldsa/src/native/ppc64le/meta.h */
+#undef MLD_ARITH_BACKEND_PPC64LE_DEFAULT
+#undef MLD_NATIVE_PPC64LE_META_H
+#undef MLD_USE_NATIVE_INTT
+#undef MLD_USE_NATIVE_NTT
+/* mldsa/src/native/ppc64le/src/arith_native_ppc64le.h */
+#undef MLD_NATIVE_PPC64LE_SRC_ARITH_NATIVE_PPC64LE_H
+#undef mld_invntt_ppc64le_asm
+#undef mld_ntt_ppc64le_asm
+/* mldsa/src/native/ppc64le/src/consts.h */
+#undef FCONST_OFFSET
+#undef MLD_NATIVE_PPC64LE_SRC_CONSTS_H
+#undef QINV_OFFSET
+#undef Q_OFFSET
+#undef ZETA_INTT_OFFSET
+#undef ZETA_NTT_OFFSET
+#undef mld_ppc_intt_qdata
+#undef mld_ppc_ntt_qdata
+#endif /* MLD_SYS_PPC64LE */
 #endif /* MLD_CONFIG_USE_NATIVE_BACKEND_ARITH */
 /* mldsa/src/sys.h */
 #undef MLD_ALIGN
@@ -845,6 +871,7 @@
 #undef MLD_SYS_LINUX
 #undef MLD_SYS_LITTLE_ENDIAN
 #undef MLD_SYS_PPC64LE
+#undef MLD_SYS_PPC64LE_POWER8_VECTOR
 #undef MLD_SYS_RISCV32
 #undef MLD_SYS_RISCV32_M
 #undef MLD_SYS_RISCV64

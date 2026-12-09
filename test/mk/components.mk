@@ -15,7 +15,8 @@ SOURCES += $(wildcard mldsa/src/*.c)
 ifeq ($(OPT),1)
 	SOURCES += $(wildcard mldsa/src/native/aarch64/src/*.[csS]) \
 		$(wildcard mldsa/src/native/x86_64/src/*.[csS]) \
-		$(wildcard mldsa/src/native/rv32im/src/*.[csS])
+		$(wildcard mldsa/src/native/rv32im/src/*.[csS]) \
+		$(wildcard mldsa/src/native/ppc64le/src/*.[csS])
 	CFLAGS += -DMLD_CONFIG_USE_NATIVE_BACKEND_ARITH \
 		-DMLD_CONFIG_USE_NATIVE_BACKEND_FIPS202
 endif
@@ -180,8 +181,15 @@ ABICHECK_DIR = $(BUILD_DIR)/abicheck
 
 # A platform can select the ABI independently of make's host/cross ARCH (for
 # example, Zephyr owns its target toolchain). Otherwise, use the architecture
-# inferred from the compiler prefix.
+# inferred from the compiler prefix; one exception:
+#   - PPC64LE targets: $(ARCH) = powerpc64le (matches uname -m / Debian
+#     toolchain prefix). The abicheck subdir is ppc64le, matching the C
+#     symbol naming (asm_call_stub_ppc64le, struct ppc64le_register_state).
+ifeq ($(ARCH),powerpc64le)
+ABICHECK_ARCH ?= ppc64le
+else
 ABICHECK_ARCH ?= $(ARCH)
+endif
 
 ABICHECK_SOURCES = test/abicheck/abicheck.c test/abicheck/selftest.c
 ABICHECK_SOURCES += $(wildcard test/abicheck/$(ABICHECK_ARCH)/abicheck_$(ABICHECK_ARCH).c)
@@ -202,6 +210,8 @@ else ifeq ($(ABICHECK_ARCH),armv81m)
 ABICHECK_ASM_SOURCES := $(wildcard mldsa/src/fips202/native/armv81m/src/*.S)
 else ifeq ($(ABICHECK_ARCH),riscv32)
 ABICHECK_ASM_SOURCES := $(wildcard mldsa/src/native/rv32im/src/*.S)
+else ifeq ($(ABICHECK_ARCH),ppc64le)
+ABICHECK_ASM_SOURCES := $(wildcard mldsa/src/native/ppc64le/src/*.S)
 else
 ABICHECK_ASM_SOURCES :=
 endif
@@ -223,6 +233,7 @@ ABICHECK_ASM_CFLAGS := \
   -DMLD_CONFIG_NAMESPACE_PREFIX=mld \
   -DMLD_ARITH_BACKEND_AARCH64 \
   -DMLD_ARITH_BACKEND_X86_64_DEFAULT \
+  -DMLD_ARITH_BACKEND_PPC64LE_DEFAULT \
   -DMLD_ARITH_BACKEND_RV32IM \
   -DMLD_RV32IM_NEED_FASTMUL \
   -DMLD_RV32IM_NEED_SLOWMUL \
