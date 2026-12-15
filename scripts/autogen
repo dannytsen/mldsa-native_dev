@@ -2221,6 +2221,7 @@ def rv32im(c):
 def armv81m(c):
     return "/armv81m/" in c
 
+
 def ppc64le(c):
     return "/ppc64le/" in c
 
@@ -2268,6 +2269,7 @@ def native_arith_riscv64(c):
 
 def native_arith_rv32im(c):
     return native_arith(c) and rv32im(c)
+
 
 def native_arith_ppc64le(c):
     return native_arith(c) and ppc64le(c)
@@ -5722,7 +5724,7 @@ def _main():
         ),
         ("Generate HOL Light proof dependencies", gen_hol_light_deps),
         ("Generate HOL Light machine-code bindings", gen_hol_light_bind),
-        #("Generate CBMC proof dependencies", gen_cbmc_deps),
+        # ("Generate CBMC proof dependencies", gen_cbmc_deps),
         ("Generate monolithic source files", gen_monolithic),
         ("Generate undefs", gen_undefs),
         ("Generate test configs", gen_test_configs),
@@ -5731,7 +5733,7 @@ def _main():
             lambda: gen_test_vectors(args.test_vectors_msg, args.test_vectors_ctx),
             args.test_vectors,
         ),
-        #("Generate ABI checker tests", gen_abicheck),
+        # ("Generate ABI checker tests", gen_abicheck),
         ("Check macro typos", check_macro_typos),
         ("Generate preprocessor comments", gen_preprocessor_comments),
         # Formatting should be the last step

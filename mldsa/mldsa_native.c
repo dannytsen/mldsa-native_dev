@@ -834,10 +834,16 @@
 #undef MLD_USE_NATIVE_INTT
 #undef MLD_USE_NATIVE_NTT
 #undef MLD_USE_NATIVE_POINTWISE_MONTGOMERY
+#undef MLD_USE_NATIVE_POLYVECL_POINTWISE_ACC_MONTGOMERY_L4
+#undef MLD_USE_NATIVE_POLYVECL_POINTWISE_ACC_MONTGOMERY_L5
+#undef MLD_USE_NATIVE_POLYVECL_POINTWISE_ACC_MONTGOMERY_L7
 /* mldsa/src/native/ppc64le/src/arith_native_ppc64le.h */
 #undef MLD_NATIVE_PPC64LE_SRC_ARITH_NATIVE_PPC64LE_H
 #undef mld_invntt_ppc64le_asm
 #undef mld_ntt_ppc64le_asm
+#undef mld_pointwise_acc_l4_ppc64le_asm
+#undef mld_pointwise_acc_l5_ppc64le_asm
+#undef mld_pointwise_acc_l7_ppc64le_asm
 #undef mld_pointwise_ppc64le_asm
 /* mldsa/src/native/ppc64le/src/consts.h */
 #undef FCONST_OFFSET

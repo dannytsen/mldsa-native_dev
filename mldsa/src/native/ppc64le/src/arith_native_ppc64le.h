@@ -51,10 +51,69 @@ __contract__(
   /* check-magic: 94279698 == 9 * ((5 * MLDSA_Q + 3) / 4) */
   requires(array_abs_bound(a, 0, MLDSA_N, 94279698))
   requires(array_abs_bound(b, 0, MLDSA_N, 94279698))
-  requires(qdata == mld_qdata)
+  requires(qdata == mld_ppc_ntt_qdata)
   assigns(memory_slice(a, sizeof(int32_t) * MLDSA_N))
   ensures(array_abs_bound(a, 0, MLDSA_N, 8380417))
 );
 
+#define mld_pointwise_acc_l4_ppc64le_asm \
+  MLD_NAMESPACE(pointwise_acc_l4_ppc64le_asm)
+void mld_pointwise_acc_l4_ppc64le_asm(int32_t c[MLDSA_N],
+                                      const int32_t a[4][MLDSA_N],
+                                      const int32_t b[4][MLDSA_N],
+                                      const int32_t *qdata)
+/* This must be kept in sync with the HOL-Light specification
+ * in proofs/hol_light/ppc64le/proofs/mldsa_pointwise_acc_l4_ppc64le_asm.ml */
+__contract__(
+  requires(memory_no_alias(c, sizeof(int32_t) * MLDSA_N))
+  requires(memory_no_alias(a, sizeof(int32_t) * 4 * MLDSA_N))
+  requires(memory_no_alias(b, sizeof(int32_t) * 4 * MLDSA_N))
+  requires(forall(l0, 0, 4, array_abs_bound(a[l0], 0, MLDSA_N, 8380417)))
+  /* check-magic: 94279698 == 9 * ((5 * MLDSA_Q + 3) / 4) */
+  requires(forall(l1, 0, 4, array_abs_bound(b[l1], 0, MLDSA_N, 94279698)))
+  requires(qdata == mld_ppc_ntt_qdata)
+  assigns(memory_slice(c, sizeof(int32_t) * MLDSA_N))
+  ensures(array_abs_bound(c, 0, MLDSA_N, 8380417))
+);
+
+#define mld_pointwise_acc_l5_ppc64le_asm \
+  MLD_NAMESPACE(pointwise_acc_l5_ppc64le_asm)
+void mld_pointwise_acc_l5_ppc64le_asm(int32_t c[MLDSA_N],
+                                      const int32_t a[5][MLDSA_N],
+                                      const int32_t b[5][MLDSA_N],
+                                      const int32_t *qdata)
+/* This must be kept in sync with the HOL-Light specification
+ * in proofs/hol_light/ppc64le/proofs/mldsa_pointwise_acc_l5_ppc64le_asm.ml */
+__contract__(
+  requires(memory_no_alias(c, sizeof(int32_t) * MLDSA_N))
+  requires(memory_no_alias(a, sizeof(int32_t) * 5 * MLDSA_N))
+  requires(memory_no_alias(b, sizeof(int32_t) * 5 * MLDSA_N))
+  requires(forall(l0, 0, 5, array_abs_bound(a[l0], 0, MLDSA_N, 8380417)))
+  /* check-magic: 94279698 == 9 * ((5 * MLDSA_Q + 3) / 4) */
+  requires(forall(l1, 0, 5, array_abs_bound(b[l1], 0, MLDSA_N, 94279698)))
+  requires(qdata == mld_ppc_ntt_qdata)
+  assigns(memory_slice(c, sizeof(int32_t) * MLDSA_N))
+  ensures(array_abs_bound(c, 0, MLDSA_N, 8380417))
+);
+
+#define mld_pointwise_acc_l7_ppc64le_asm \
+  MLD_NAMESPACE(pointwise_acc_l7_ppc64le_asm)
+void mld_pointwise_acc_l7_ppc64le_asm(int32_t c[MLDSA_N],
+                                      const int32_t a[7][MLDSA_N],
+                                      const int32_t b[7][MLDSA_N],
+                                      const int32_t *qdata)
+/* This must be kept in sync with the HOL-Light specification
+ * in proofs/hol_light/ppc64le/proofs/mldsa_pointwise_acc_l7_ppc64le_asm.ml */
+__contract__(
+  requires(memory_no_alias(c, sizeof(int32_t) * MLDSA_N))
+  requires(memory_no_alias(a, sizeof(int32_t) * 7 * MLDSA_N))
+  requires(memory_no_alias(b, sizeof(int32_t) * 7 * MLDSA_N))
+  requires(forall(l0, 0, 7, array_abs_bound(a[l0], 0, MLDSA_N, 8380417)))
+  /* check-magic: 94279698 == 9 * ((5 * MLDSA_Q + 3) / 4) */
+  requires(forall(l1, 0, 7, array_abs_bound(b[l1], 0, MLDSA_N, 94279698)))
+  requires(qdata == mld_ppc_ntt_qdata)
+  assigns(memory_slice(c, sizeof(int32_t) * MLDSA_N))
+  ensures(array_abs_bound(c, 0, MLDSA_N, 8380417))
+);
 
 #endif /* !MLD_NATIVE_PPC64LE_SRC_ARITH_NATIVE_PPC64LE_H */
