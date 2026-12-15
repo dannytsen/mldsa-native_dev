@@ -833,10 +833,12 @@
 #undef MLD_NATIVE_PPC64LE_META_H
 #undef MLD_USE_NATIVE_INTT
 #undef MLD_USE_NATIVE_NTT
+#undef MLD_USE_NATIVE_POINTWISE_MONTGOMERY
 /* mldsa/src/native/ppc64le/src/arith_native_ppc64le.h */
 #undef MLD_NATIVE_PPC64LE_SRC_ARITH_NATIVE_PPC64LE_H
 #undef mld_invntt_ppc64le_asm
 #undef mld_ntt_ppc64le_asm
+#undef mld_pointwise_ppc64le_asm
 /* mldsa/src/native/ppc64le/src/consts.h */
 #undef FCONST_OFFSET
 #undef MLD_NATIVE_PPC64LE_SRC_CONSTS_H

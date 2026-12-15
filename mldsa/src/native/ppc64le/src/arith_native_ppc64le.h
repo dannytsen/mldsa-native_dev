@@ -37,4 +37,24 @@ __contract__(
   /* check-magic: on */
 );
 
+#define mld_pointwise_ppc64le_asm MLD_NAMESPACE(pointwise_ppc64le_asm)
+void mld_pointwise_ppc64le_asm(int32_t *a, const int32_t *b,
+                               const int32_t *qdata)
+/* This must be kept in sync with the HOL-Light specification
+ * in proofs/hol_light/ppc64le/proofs/mldsa_pointwise_ppc64le_asm.ml */
+__contract__(
+  requires(memory_no_alias(a, sizeof(int32_t) * MLDSA_N))
+  requires(memory_no_alias(b, sizeof(int32_t) * MLDSA_N))
+  /* Input bound MLD_NTT_BOUND = 9 * MLD_FQMUL_BOUND, the guaranteed bound of
+   * any forward NTT implementation. Hardcoded here to keep this header free
+   * of poly.h. */
+  /* check-magic: 94279698 == 9 * ((5 * MLDSA_Q + 3) / 4) */
+  requires(array_abs_bound(a, 0, MLDSA_N, 94279698))
+  requires(array_abs_bound(b, 0, MLDSA_N, 94279698))
+  requires(qdata == mld_qdata)
+  assigns(memory_slice(a, sizeof(int32_t) * MLDSA_N))
+  ensures(array_abs_bound(a, 0, MLDSA_N, 8380417))
+);
+
+
 #endif /* !MLD_NATIVE_PPC64LE_SRC_ARITH_NATIVE_PPC64LE_H */

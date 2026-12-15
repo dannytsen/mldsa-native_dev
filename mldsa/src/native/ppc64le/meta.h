@@ -13,6 +13,7 @@
 
 #define MLD_USE_NATIVE_NTT
 #define MLD_USE_NATIVE_INTT
+#define MLD_USE_NATIVE_POINTWISE_MONTGOMERY
 
 #if !defined(__ASSEMBLER__)
 #include "../../common.h"
@@ -41,6 +42,22 @@ static MLD_INLINE int mld_intt_native(int32_t data[MLDSA_N])
   mld_invntt_ppc64le_asm(data, mld_ppc_intt_qdata);
   return MLD_NATIVE_FUNC_SUCCESS;
 }
+
+#if !defined(MLD_CONFIG_NO_SIGN_API) || !defined(MLD_CONFIG_NO_VERIFY_API) || \
+    defined(MLD_CONFIG_REDUCE_RAM) || defined(MLD_UNIT_TEST)
+MLD_MUST_CHECK_RETURN_VALUE
+static MLD_INLINE int mld_poly_pointwise_montgomery_native(
+    int32_t a[MLDSA_N], const int32_t b[MLDSA_N])
+{
+  if (!mld_sys_check_capability(MLD_SYS_CAP_PPC64LE_POWER8_VECTOR))
+  {
+    return MLD_NATIVE_FUNC_FALLBACK;
+  }
+  mld_pointwise_ppc64le_asm(a, b, mld_ppc_ntt_qdata);
+  return MLD_NATIVE_FUNC_SUCCESS;
+}
+#endif /* !MLD_CONFIG_NO_SIGN_API || !MLD_CONFIG_NO_VERIFY_API || \
+          MLD_CONFIG_REDUCE_RAM || MLD_UNIT_TEST */
 
 #endif /* !__ASSEMBLER__ */
 

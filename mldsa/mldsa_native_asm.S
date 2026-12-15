@@ -108,6 +108,7 @@
 #if defined(MLD_SYS_PPC64LE)
 #include "src/native/ppc64le/src/mldsa_intt_ppc64le_asm.S"
 #include "src/native/ppc64le/src/mldsa_ntt_ppc64le_asm.S"
+#include "src/native/ppc64le/src/mldsa_pointwise_ppc64le_asm.S"
 #endif
 #endif /* MLD_CONFIG_USE_NATIVE_BACKEND_ARITH */
 
@@ -874,10 +875,12 @@
 #undef MLD_NATIVE_PPC64LE_META_H
 #undef MLD_USE_NATIVE_INTT
 #undef MLD_USE_NATIVE_NTT
+#undef MLD_USE_NATIVE_POINTWISE_MONTGOMERY
 /* mldsa/src/native/ppc64le/src/arith_native_ppc64le.h */
 #undef MLD_NATIVE_PPC64LE_SRC_ARITH_NATIVE_PPC64LE_H
 #undef mld_invntt_ppc64le_asm
 #undef mld_ntt_ppc64le_asm
+#undef mld_pointwise_ppc64le_asm
 /* mldsa/src/native/ppc64le/src/consts.h */
 #undef FCONST_OFFSET
 #undef MLD_NATIVE_PPC64LE_SRC_CONSTS_H
