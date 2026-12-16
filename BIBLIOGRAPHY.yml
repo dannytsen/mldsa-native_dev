@@ -249,6 +249,12 @@
   - Mitchell, Mark
   url: https://gitlab.com/x86-psABIs/x86-64-ABI
 
+- id: PPC64ELFv2
+  short: PPC64 ELFv2
+  name: "64-Bit ELFv2 ABI Specification — Power Architecture"
+  author: OpenPOWER Foundation
+  url: https://openpowerfoundation.org/specifications/64bitelfabi/
+
 - id: ArmARMv8M
   short: Armv8-M ARM
   name: "Armv8-M Architecture Reference Manual (DDI 0553)"

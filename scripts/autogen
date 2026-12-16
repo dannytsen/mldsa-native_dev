@@ -5117,11 +5117,11 @@ ARCH_CALLINGS = {
         # "powerpc64le" name.
         "asm_subdir": "ppc64le",
         "state_type": "struct ppc64le_register_state",
-        "gpr_int_type": "uint32_t",
+        "gpr_int_type": "uint64_t",
         "fn_qualifier": "",
         "init_func": "init_ppc64le_register_state",
         "stub_func": "call_stub_ppc64le",
-        "check_func": "check_ppc64le_ELFv2_compliance",
+        "check_func": "check_ppc64le_elfv2_compliance",
         "reg_to_field": lambda reg: f"gpr_arg[{int(reg[1:]) - 3}]",
     },
 }
@@ -5224,7 +5224,14 @@ def gen_abicheck():
     # (basename, dev_dir, _cflags, arch); the cflags slot is unused here.
     joblist_abicheck_extra = [
         (f"mldsa_{name}_ppc64le_asm.S", "dev/ppc64le/src", "", "powerpc64le")
-        for name in ("ntt", "intt")
+        for name in (
+            "ntt",
+            "intt",
+            "pointwise",
+            "pointwise_acc_l4",
+            "pointwise_acc_l5",
+            "pointwise_acc_l7",
+        )
     ] + [
         ("keccak_f1600_x4_mve.S", "dev/fips202/armv81m/src", "", "armv81m"),
     ]
@@ -5724,7 +5731,7 @@ def _main():
         ),
         ("Generate HOL Light proof dependencies", gen_hol_light_deps),
         ("Generate HOL Light machine-code bindings", gen_hol_light_bind),
-        # ("Generate CBMC proof dependencies", gen_cbmc_deps),
+        ("Generate CBMC proof dependencies", gen_cbmc_deps),
         ("Generate monolithic source files", gen_monolithic),
         ("Generate undefs", gen_undefs),
         ("Generate test configs", gen_test_configs),
@@ -5733,7 +5740,7 @@ def _main():
             lambda: gen_test_vectors(args.test_vectors_msg, args.test_vectors_ctx),
             args.test_vectors,
         ),
-        # ("Generate ABI checker tests", gen_abicheck),
+        ("Generate ABI checker tests", gen_abicheck),
         ("Check macro typos", check_macro_typos),
         ("Generate preprocessor comments", gen_preprocessor_comments),
         # Formatting should be the last step

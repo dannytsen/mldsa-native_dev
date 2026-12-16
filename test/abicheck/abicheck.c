@@ -10,6 +10,8 @@
 #include "aarch64/checks_aarch64_all.h"
 #elif defined(MLD_SYS_X86_64) && defined(MLD_SYSV_ABI_SUPPORTED)
 #include "x86_64/checks_x86_64_all.h"
+#elif defined(MLD_SYS_PPC64LE)
+#include "ppc64le/checks_ppc64le_all.h"
 #elif defined(MLD_SYS_ARMV81M_MVE)
 #include "armv81m/checks_armv81m_all.h"
 #elif defined(MLD_SYS_RISCV32)

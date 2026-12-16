@@ -345,6 +345,16 @@ source code and documentation.
   - [proofs/hol_light/riscv32/mldsa/mldsa_ntt_rv32im_slowmul_asm.S](proofs/hol_light/riscv32/mldsa/mldsa_ntt_rv32im_slowmul_asm.S)
   - [proofs/isabelle/neon_ntt/README.md](proofs/isabelle/neon_ntt/README.md)
 
+### `PPC64ELFv2`
+
+* 64-Bit ELFv2 ABI Specification — Power Architecture
+* Author(s):
+  - OpenPOWER Foundation
+* URL: https://openpowerfoundation.org/specifications/64bitelfabi/
+* Referenced from:
+  - [test/abicheck/README.md](test/abicheck/README.md)
+  - [test/abicheck/ppc64le/abicheck_ppc64le.c](test/abicheck/ppc64le/abicheck_ppc64le.c)
+
 ### `REF`
 
 * CRYSTALS-Dilithium reference implementation

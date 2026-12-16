@@ -36,6 +36,7 @@
  * dispatches across all arches, so it pulls in every arch's header. */
 #include "aarch64/abicheck_aarch64.h"
 #include "armv81m/abicheck_armv81m.h"
+#include "ppc64le/abicheck_ppc64le.h"
 #include "riscv32/abicheck_riscv32.h"
 #include "x86_64/abicheck_x86_64.h"
 
@@ -176,6 +177,122 @@ static const selftest_entry_t x86_64_entries[] = {
     {NULL, NULL, 0},
 };
 
+#elif defined(MLD_SYS_PPC64LE_POWER8_VECTOR)
+
+extern void selftest_ppc64le_noop(void);
+/* GPRs r14..r31 (18) */
+extern void selftest_ppc64le_corrupt_r14(void);
+extern void selftest_ppc64le_corrupt_r15(void);
+extern void selftest_ppc64le_corrupt_r16(void);
+extern void selftest_ppc64le_corrupt_r17(void);
+extern void selftest_ppc64le_corrupt_r18(void);
+extern void selftest_ppc64le_corrupt_r19(void);
+extern void selftest_ppc64le_corrupt_r20(void);
+extern void selftest_ppc64le_corrupt_r21(void);
+extern void selftest_ppc64le_corrupt_r22(void);
+extern void selftest_ppc64le_corrupt_r23(void);
+extern void selftest_ppc64le_corrupt_r24(void);
+extern void selftest_ppc64le_corrupt_r25(void);
+extern void selftest_ppc64le_corrupt_r26(void);
+extern void selftest_ppc64le_corrupt_r27(void);
+extern void selftest_ppc64le_corrupt_r28(void);
+extern void selftest_ppc64le_corrupt_r29(void);
+extern void selftest_ppc64le_corrupt_r30(void);
+extern void selftest_ppc64le_corrupt_r31(void);
+/* FPRs f14..f31 (18) */
+extern void selftest_ppc64le_corrupt_f14(void);
+extern void selftest_ppc64le_corrupt_f15(void);
+extern void selftest_ppc64le_corrupt_f16(void);
+extern void selftest_ppc64le_corrupt_f17(void);
+extern void selftest_ppc64le_corrupt_f18(void);
+extern void selftest_ppc64le_corrupt_f19(void);
+extern void selftest_ppc64le_corrupt_f20(void);
+extern void selftest_ppc64le_corrupt_f21(void);
+extern void selftest_ppc64le_corrupt_f22(void);
+extern void selftest_ppc64le_corrupt_f23(void);
+extern void selftest_ppc64le_corrupt_f24(void);
+extern void selftest_ppc64le_corrupt_f25(void);
+extern void selftest_ppc64le_corrupt_f26(void);
+extern void selftest_ppc64le_corrupt_f27(void);
+extern void selftest_ppc64le_corrupt_f28(void);
+extern void selftest_ppc64le_corrupt_f29(void);
+extern void selftest_ppc64le_corrupt_f30(void);
+extern void selftest_ppc64le_corrupt_f31(void);
+/* VRs v20..v31 (12) */
+extern void selftest_ppc64le_corrupt_v20(void);
+extern void selftest_ppc64le_corrupt_v21(void);
+extern void selftest_ppc64le_corrupt_v22(void);
+extern void selftest_ppc64le_corrupt_v23(void);
+extern void selftest_ppc64le_corrupt_v24(void);
+extern void selftest_ppc64le_corrupt_v25(void);
+extern void selftest_ppc64le_corrupt_v26(void);
+extern void selftest_ppc64le_corrupt_v27(void);
+extern void selftest_ppc64le_corrupt_v28(void);
+extern void selftest_ppc64le_corrupt_v29(void);
+extern void selftest_ppc64le_corrupt_v30(void);
+extern void selftest_ppc64le_corrupt_v31(void);
+/* CR2/CR3/CR4 corrupters - one per non-volatile CR field so the full
+ * MLD_PPC_CR_NV_MASK is exercised, not just CR2's nibble. */
+extern void selftest_ppc64le_corrupt_cr2(void);
+extern void selftest_ppc64le_corrupt_cr3(void);
+extern void selftest_ppc64le_corrupt_cr4(void);
+
+static const selftest_entry_t ppc64le_entries[] = {
+    {"noop", selftest_ppc64le_noop, 0},
+    {"corrupt_r14", selftest_ppc64le_corrupt_r14, 1},
+    {"corrupt_r15", selftest_ppc64le_corrupt_r15, 1},
+    {"corrupt_r16", selftest_ppc64le_corrupt_r16, 1},
+    {"corrupt_r17", selftest_ppc64le_corrupt_r17, 1},
+    {"corrupt_r18", selftest_ppc64le_corrupt_r18, 1},
+    {"corrupt_r19", selftest_ppc64le_corrupt_r19, 1},
+    {"corrupt_r20", selftest_ppc64le_corrupt_r20, 1},
+    {"corrupt_r21", selftest_ppc64le_corrupt_r21, 1},
+    {"corrupt_r22", selftest_ppc64le_corrupt_r22, 1},
+    {"corrupt_r23", selftest_ppc64le_corrupt_r23, 1},
+    {"corrupt_r24", selftest_ppc64le_corrupt_r24, 1},
+    {"corrupt_r25", selftest_ppc64le_corrupt_r25, 1},
+    {"corrupt_r26", selftest_ppc64le_corrupt_r26, 1},
+    {"corrupt_r27", selftest_ppc64le_corrupt_r27, 1},
+    {"corrupt_r28", selftest_ppc64le_corrupt_r28, 1},
+    {"corrupt_r29", selftest_ppc64le_corrupt_r29, 1},
+    {"corrupt_r30", selftest_ppc64le_corrupt_r30, 1},
+    {"corrupt_r31", selftest_ppc64le_corrupt_r31, 1},
+    {"corrupt_f14", selftest_ppc64le_corrupt_f14, 1},
+    {"corrupt_f15", selftest_ppc64le_corrupt_f15, 1},
+    {"corrupt_f16", selftest_ppc64le_corrupt_f16, 1},
+    {"corrupt_f17", selftest_ppc64le_corrupt_f17, 1},
+    {"corrupt_f18", selftest_ppc64le_corrupt_f18, 1},
+    {"corrupt_f19", selftest_ppc64le_corrupt_f19, 1},
+    {"corrupt_f20", selftest_ppc64le_corrupt_f20, 1},
+    {"corrupt_f21", selftest_ppc64le_corrupt_f21, 1},
+    {"corrupt_f22", selftest_ppc64le_corrupt_f22, 1},
+    {"corrupt_f23", selftest_ppc64le_corrupt_f23, 1},
+    {"corrupt_f24", selftest_ppc64le_corrupt_f24, 1},
+    {"corrupt_f25", selftest_ppc64le_corrupt_f25, 1},
+    {"corrupt_f26", selftest_ppc64le_corrupt_f26, 1},
+    {"corrupt_f27", selftest_ppc64le_corrupt_f27, 1},
+    {"corrupt_f28", selftest_ppc64le_corrupt_f28, 1},
+    {"corrupt_f29", selftest_ppc64le_corrupt_f29, 1},
+    {"corrupt_f30", selftest_ppc64le_corrupt_f30, 1},
+    {"corrupt_f31", selftest_ppc64le_corrupt_f31, 1},
+    {"corrupt_v20", selftest_ppc64le_corrupt_v20, 1},
+    {"corrupt_v21", selftest_ppc64le_corrupt_v21, 1},
+    {"corrupt_v22", selftest_ppc64le_corrupt_v22, 1},
+    {"corrupt_v23", selftest_ppc64le_corrupt_v23, 1},
+    {"corrupt_v24", selftest_ppc64le_corrupt_v24, 1},
+    {"corrupt_v25", selftest_ppc64le_corrupt_v25, 1},
+    {"corrupt_v26", selftest_ppc64le_corrupt_v26, 1},
+    {"corrupt_v27", selftest_ppc64le_corrupt_v27, 1},
+    {"corrupt_v28", selftest_ppc64le_corrupt_v28, 1},
+    {"corrupt_v29", selftest_ppc64le_corrupt_v29, 1},
+    {"corrupt_v30", selftest_ppc64le_corrupt_v30, 1},
+    {"corrupt_v31", selftest_ppc64le_corrupt_v31, 1},
+    {"corrupt_cr2", selftest_ppc64le_corrupt_cr2, 1},
+    {"corrupt_cr3", selftest_ppc64le_corrupt_cr3, 1},
+    {"corrupt_cr4", selftest_ppc64le_corrupt_cr4, 1},
+    {NULL, NULL, 0},
+};
+
 #elif defined(MLD_SYS_ARMV81M_MVE)
 
 extern void selftest_armv81m_noop(void);
@@ -247,7 +364,8 @@ static const selftest_entry_t riscv32_entries[] = {
 };
 
 #endif /* !MLD_SYS_AARCH64 && !(MLD_SYS_X86_64 && MLD_SYSV_ABI_SUPPORTED) && \
-          !MLD_SYS_ARMV81M_MVE && MLD_SYS_RISCV32 */
+          !MLD_SYS_PPC64LE_POWER8_VECTOR && !MLD_SYS_ARMV81M_MVE &&          \
+          MLD_SYS_RISCV32 */
 
 int abicheck_selftest(void)
 {
@@ -276,6 +394,16 @@ int abicheck_selftest(void)
       call_stub_x86_64_sysv, check_x86_64_sysv_compliance, x86_64_entries,
       (MLD_SYSV_ABI
        void (*)(void)));
+#elif defined(MLD_SYS_PPC64LE_POWER8_VECTOR)
+  /* The call stub saves vector registers. Keep the self-test's capability
+   * check aligned with the current backend's POWER8 minimum. */
+  if (mld_sys_check_capability(MLD_SYS_CAP_PPC64LE_POWER8_VECTOR))
+  {
+    SELFTEST_RUN_ARCH("ppc64le", struct ppc64le_register_state,
+                      init_ppc64le_register_state, call_stub_ppc64le,
+                      check_ppc64le_elfv2_compliance, ppc64le_entries,
+                      (void (*)(void)));
+  }
 #elif defined(MLD_SYS_ARMV81M_MVE)
   SELFTEST_RUN_ARCH("armv81m", struct armv81m_register_state,
                     init_armv81m_register_state, call_stub_armv81m,
@@ -287,10 +415,12 @@ int abicheck_selftest(void)
                     check_riscv32_ilp32_compliance, riscv32_entries,
                     (void (*)(void)));
 #else  /* !MLD_SYS_AARCH64 && !(MLD_SYS_X86_64 && MLD_SYSV_ABI_SUPPORTED) && \
-          !MLD_SYS_ARMV81M_MVE && MLD_SYS_RISCV32 */
+          !MLD_SYS_PPC64LE_POWER8_VECTOR && !MLD_SYS_ARMV81M_MVE &&          \
+          MLD_SYS_RISCV32 */
   /* No abicheck support on this architecture. */
 #endif /* !MLD_SYS_AARCH64 && !(MLD_SYS_X86_64 && MLD_SYSV_ABI_SUPPORTED) && \
-          !MLD_SYS_ARMV81M_MVE && !MLD_SYS_RISCV32 */
+          !MLD_SYS_PPC64LE_POWER8_VECTOR && !MLD_SYS_ARMV81M_MVE &&          \
+          !MLD_SYS_RISCV32 */
 
   return failures;
 }
