@@ -1346,6 +1346,8 @@ class Tests:
             arch = "x86_64"
         elif machine in ["riscv32", "riscv32im"]:
             arch = "riscv32"
+        elif machine in ["ppc64le", "powerpc64le"]:
+            arch = "ppc64le"
         else:
             self.fail(f"HOL-Light unsupported architecture: {machine}")
             self.check_fail()
@@ -1942,7 +1944,7 @@ def cli():
         "-a",
         "--arch",
         help="Architecture for which to list/run HOL_LIGHT proofs.",
-        choices=["aarch64", "x86_64", "riscv32"],
+        choices=["aarch64", "x86_64", "riscv32", "ppc64le"],
         default=None,
     )
 
