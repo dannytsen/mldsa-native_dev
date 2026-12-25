@@ -195,27 +195,6 @@
 .endm
 
 /*
- * pointwise_mul_l4_load_store -
- *   load, mul and store 4 vectors.
- */
-.macro pointwise_mul_l4_load_store
-        /* base vectors for acc */
-        _pointwise_mul 0, 18, 19, 20, 21, 22, 23, 24, 25
-
-        _pointwise_mul 1024, 10, 11, 12, 13, 14, 15, 16, 17
-        _acc_l4
-
-        _pointwise_mul 2048, 10, 11, 12, 13, 14, 15, 16, 17
-        _acc_l4
-
-        _pointwise_mul 3072, 10, 11, 12, 13, 14, 15, 16, 17
-        _acc_l4
-
-        _montgomery_reduce_4x
-        Store_poly_points
-.endm
-
-/*
  * mld_pointwise_acc_l4_ppc64le_asm(int32_t *c, const int32_t a[4][256],
  *                                  const int32_t b[4][256], const int32_t *qdata)
  *
@@ -232,27 +211,31 @@ MLD_ASM_FN_SYMBOL(pointwise_acc_l4_ppc64le_asm)
         li      10, QINV_OFFSET
         lxvd2x  32+QINV, 10, 6
 
+        li      7, 16
+        mtctr   7
+
         /* constant byte offsets used by Load/Store_poly_points */
         li      8, 16
         li      9, 32
         li      10, 48
 
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
-        pointwise_mul_l4_load_store
+mld_pointwise_acc_l4_ppc64le_loop:
+        /* base vectors for acc */
+        _pointwise_mul 0, 18, 19, 20, 21, 22, 23, 24, 25
+
+        _pointwise_mul 1024, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l4
+
+        _pointwise_mul 2048, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l4
+
+        _pointwise_mul 3072, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l4
+
+        _montgomery_reduce_4x
+        Store_poly_points
+
+        bdnz    mld_pointwise_acc_l4_ppc64le_loop
 
         RESTORE_REGS
         blr

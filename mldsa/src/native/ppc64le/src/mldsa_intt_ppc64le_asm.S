@@ -810,7 +810,7 @@ MLD_ASM_FN_SYMBOL(invntt_ppc64le_asm)
         vmrgow 25, 7, 3
         stxvd2x 56, 17, 5
         stxvd2x 57, 18, 5
-        nop
+        ori 2, 2, 0
         addi 5, 3, 0
         lxvd2x 1, 0, 5
         lxvd2x 2, 10, 5

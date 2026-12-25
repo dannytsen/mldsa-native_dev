@@ -121,25 +121,6 @@
 .endm
 
 /*
- * pointwise_mul_load_store_16x -
- *   load, mul and store 16 vectors.
- */
-.macro pointwise_mul_load_store_16x
-	Load_poly_points
-	_fqmul_montgomery_reduce_4x
-	Store_poly_points
-	Load_poly_points
-	_fqmul_montgomery_reduce_4x
-	Store_poly_points
-	Load_poly_points
-	_fqmul_montgomery_reduce_4x
-	Store_poly_points
-	Load_poly_points
-	_fqmul_montgomery_reduce_4x
-	Store_poly_points
-.endm
-
-/*
  * mld_pointwise_ppc64le_asm(poly *a, const poly *b, const int32_t *qdata)
  */
 .balign 16
@@ -151,6 +132,9 @@ MLD_ASM_FN_SYMBOL(pointwise_ppc64le_asm)
 	li      10, QINV_OFFSET
 	lxvd2x  32+QINV, 10, 5
 
+        li      8, 16
+        mtctr   8
+
 	/*
 	 * Montgomery reduce loops for a * b
 	 *
@@ -160,10 +144,12 @@ MLD_ASM_FN_SYMBOL(pointwise_ppc64le_asm)
 	li       11, 32
 	li       12, 48
 
-	pointwise_mul_load_store_16x
-	pointwise_mul_load_store_16x
-	pointwise_mul_load_store_16x
-	pointwise_mul_load_store_16x
+mld_pointwise_ppc64le_loop:
+	Load_poly_points
+	_fqmul_montgomery_reduce_4x
+	Store_poly_points
+
+        bdnz     mld_pointwise_ppc64le_loop
 
 	blr
 

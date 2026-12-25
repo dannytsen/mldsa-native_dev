@@ -241,27 +241,40 @@ MLD_ASM_FN_SYMBOL(pointwise_acc_l7_ppc64le_asm)
         li      10, QINV_OFFSET
         lxvd2x  32+QINV, 10, 6
 
+        li      7, 16
+        mtctr   7
+
         /* constant byte offsets used by Load/Store_poly_points */
         li      8, 16
         li      9, 32
         li      10, 48
 
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
-        pointwise_mul_l7_load_store
+mld_pointwise_acc_l7_ppc64le_loop:
+        /* base vectors for acc */
+        _pointwise_mul 0, 18, 19, 20, 21, 22, 23, 24, 25
+
+        _pointwise_mul 1024, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l7
+
+        _pointwise_mul 2048, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l7
+
+        _pointwise_mul 3072, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l7
+
+        _pointwise_mul 4096, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l7
+
+        _pointwise_mul 5120, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l7
+
+        _pointwise_mul 6144, 10, 11, 12, 13, 14, 15, 16, 17
+        _acc_l7
+
+        _montgomery_reduce_4x
+        Store_poly_points
+
+        bdnz    mld_pointwise_acc_l7_ppc64le_loop
 
         RESTORE_REGS
         blr

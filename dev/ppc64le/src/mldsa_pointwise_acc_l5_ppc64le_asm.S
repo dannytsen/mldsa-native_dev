@@ -195,10 +195,31 @@
 .endm
 
 /*
- * pointwise_mul_l5_load_store -
- *   load, mul and store 4 vectors.
+ * mld_pointwise_acc_l5_ppc64le_asm(int32_t *c, const int32_t a[5][256],
+ *                                  const int32_t b[5][256], const int32_t *qdata)
+ *
+ * Pointwise multiplication with accumulation across multiple polynomial vectors
  */
-.macro pointwise_mul_l5_load_store
+.balign 16
+.global MLD_ASM_NAMESPACE(pointwise_acc_l5_ppc64le_asm)
+MLD_ASM_FN_SYMBOL(pointwise_acc_l5_ppc64le_asm)
+
+        SAVE_REGS
+
+        /* load Q and QINV */
+        lxvd2x  32+V_Q, 0, 6
+        li      10, QINV_OFFSET
+        lxvd2x  32+QINV, 10, 6
+
+        li      7, 16
+        mtctr   7
+
+        /* constant byte offsets used by Load/Store_poly_points */
+        li      8, 16
+        li      9, 32
+        li      10, 48
+
+mld_pointwise_acc_l5_ppc64le_loop:
         /* base vectors for acc */
         _pointwise_mul 0, 18, 19, 20, 21, 22, 23, 24, 25
 
@@ -216,46 +237,8 @@
 
         _montgomery_reduce_4x
         Store_poly_points
-.endm
 
-/*
- * mld_pointwise_acc_l5_ppc64le_asm(int32_t *c, const int32_t a[5][256],
- *                                  const int32_t b[5][256], const int32_t *qdata)
- *
- * Pointwise multiplication with accumulation across multiple polynomial vectors
- */
-.balign 16
-.global MLD_ASM_NAMESPACE(pointwise_acc_l5_ppc64le_asm)
-MLD_ASM_FN_SYMBOL(pointwise_acc_l5_ppc64le_asm)
-
-        SAVE_REGS
-
-        /* load Q and QINV */
-        lxvd2x  32+V_Q, 0, 6
-        li      10, QINV_OFFSET
-        lxvd2x  32+QINV, 10, 6
-
-        /* constant byte offsets used by Load/Store_poly_points */
-        li      8, 16
-        li      9, 32
-        li      10, 48
-
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
-        pointwise_mul_l5_load_store
+        bdnz    mld_pointwise_acc_l5_ppc64le_loop
 
         RESTORE_REGS
         blr

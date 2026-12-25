@@ -590,7 +590,7 @@ MLD_ASM_FN_SYMBOL(ntt_ppc64le_asm)
         stxvd2x 61, 5, 18
         nop
         nop
-        nop
+        ori 2, 2, 0
         li 10, 256
         li 12, 272
         li 16, 288
